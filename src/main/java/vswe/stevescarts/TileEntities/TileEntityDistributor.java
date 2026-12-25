@@ -349,10 +349,11 @@ public class TileEntityDistributor extends TileEntityBase implements IInventory,
 
         IFluidTank[] tanks = getTanks(from);
         for (IFluidTank tank : tanks) {
-            FluidStack temp = null;
-            temp = tank.drain(maxDrain, doDrain);
+            FluidStack temp = tank.drain(maxDrain, false);
 
             if (temp != null && (ret == null || ret.isFluidEqual(temp))) {
+                temp = tank.drain(maxDrain, doDrain);
+
                 if (ret == null) {
                     ret = temp;
                 } else {
