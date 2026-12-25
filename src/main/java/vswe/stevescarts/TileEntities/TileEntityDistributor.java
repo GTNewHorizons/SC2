@@ -314,11 +314,18 @@ public class TileEntityDistributor extends TileEntityBase implements IInventory,
      */
     @Override
     public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
-        IFluidTank[] tanks = getTanks(from);
-
         int amount = 0;
-        for (IFluidTank tank : tanks) {
-            amount += tank.fill(resource, doFill);
+        if (resource != null && resource.amount > 0) {
+            FluidStack fluid = resource.copy();
+            for (IFluidTank tank : getTanks(from)) {
+                int tempAmount = tank.fill(fluid, doFill);
+
+                amount += tempAmount;
+                fluid.amount -= tempAmount;
+                if (fluid.amount <= 0) {
+                    break;
+                }
+            }
         }
         return amount;
     }
