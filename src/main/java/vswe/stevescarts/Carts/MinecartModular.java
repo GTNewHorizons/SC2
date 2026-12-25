@@ -1467,7 +1467,7 @@ public class MinecartModular extends EntityMinecart implements IInventory, IEnti
      */
     @Override
     public boolean isUseableByPlayer(EntityPlayer entityplayer) {
-        return entityplayer.getDistanceSq(x(), y(), z()) <= 64D;
+        return !isDead && entityplayer.getDistanceSq(x(), y(), z()) <= 64D;
     }
 
     /**
