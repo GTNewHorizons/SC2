@@ -599,16 +599,16 @@ public class TileEntityCartAssembler extends TileEntityBase implements IInventor
         if (id == 0) {
             // if a player clicked the assemble button, try to assemble the cart
             doAssemble();
-        } else if (id == 1) {
+        } else if (id == 1 && data.length > 0) {
             // if a slot was clicked with a module of an already existing cart, mark it for removal or to keep it
             // depending on what it already is
             int slotId = data[0];
-            if (slotId >= 1 && slotId < getSlots().size()) {
+            if (slotId >= 1 && slotId < getSizeInventory() - nonModularSlots()) {
                 SlotAssembler slot = getSlots().get(slotId);
                 if (slot.getStack() != null) {
                     if (slot.getStack().stackSize == getKeepSize()) {
                         slot.getStack().stackSize = getRemovedSize();
-                    } else {
+                    } else if (slot.getStack().stackSize == getRemovedSize()) {
                         slot.getStack().stackSize = getKeepSize();
                     }
                 }

@@ -97,8 +97,6 @@ public class PacketHandler {
             int id = reader.readByte();
             idForCrash = id;
 
-            World world = player.worldObj;
-
             if (player.openContainer instanceof ContainerPlayer) {
                 int entityid = reader.readInt();
                 int len = bytes.length - 5;
@@ -106,8 +104,7 @@ public class PacketHandler {
                 for (int i = 0; i < len; i++) {
                     data[i] = reader.readByte();
                 }
-                MinecartModular cart = getCart(entityid, world);
-                if (cart != null) {
+                if (player.ridingEntity instanceof MinecartModular cart && cart.getEntityId() == entityid) {
                     receivePacketAtCart(cart, id, data, player);
                 }
             } else {
@@ -119,6 +116,9 @@ public class PacketHandler {
                 }
 
                 Container con = player.openContainer;
+                if (!con.canInteractWith(player)) {
+                    return;
+                }
 
                 if (con instanceof ContainerMinecart) {
                     ContainerMinecart conMC = (ContainerMinecart) con;
